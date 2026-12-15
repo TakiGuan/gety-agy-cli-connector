@@ -1,0 +1,78 @@
+{
+	"name": "@crixs/gety-agy-cli-connector",
+	"version": "0.1.0",
+	"license": "Apache-2.0",
+	"description": "Indexes local Antigravity CLI (agy) conversation transcripts as searchable markdown documents.",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/TakiGuan/gety-agy-cli-connector.git"
+	},
+	"homepage": "https://github.com/TakiGuan/gety-agy-cli-connector#readme",
+	"keywords": [
+		"gety",
+		"gety-connector",
+		"antigravity",
+		"agy"
+	],
+	"files": [
+		"dist/main.js",
+		"dist/main.js.map",
+		"assets/antigravity.svg",
+		"CHANGELOG.md"
+	],
+	"scripts": {
+		"prepublishOnly": "deno task sync:check"
+	},
+	"gety": {
+		"id": "crixs-agy-cli",
+		"name": "Antigravity CLI",
+		"version": "0.1.0",
+		"min_gety_app_version": "0.7.0",
+		"capabilities": [
+			"data-source"
+		],
+		"entry": "dist/main.js",
+		"icon": "assets/antigravity.svg",
+		"description": "Indexes local Antigravity CLI (agy) conversation transcripts as searchable markdown documents.",
+		"author": {
+			"name": "TakiGuan",
+			"url": "https://github.com/TakiGuan"
+		},
+		"schedule": {
+			"strategy": "interval",
+			"interval_seconds": 600
+		},
+		"permissions": {
+			"read": [
+				"~/.gemini/antigravity-cli/brain",
+				"~/.gemini/antigravity-cli/annotations",
+				"~/.gemini/antigravity-cli/conversation_summaries.db",
+				"~/.gemini/antigravity-cli/conversation_summaries.db-wal",
+				"~/.gemini/antigravity-cli/conversation_summaries.db-shm",
+				"~/.gemini/antigravity-cli/conversation_summaries.db-journal"
+			]
+		},
+		"config": {
+			"fields": [
+				{
+					"id": "include_tool_calls",
+					"title": "Include tool calls",
+					"type": "checkbox",
+					"description": "Include brief tool call summaries. Tool outputs are never indexed.",
+					"default_value": false
+				},
+				{
+					"id": "include_subagents",
+					"title": "Include subagent sessions",
+					"type": "checkbox",
+					"description": "Also index subagent conversations spawned by another Antigravity CLI session.",
+					"default_value": false
+				}
+			]
+		},
+		"doc_link": {
+			"kind": "url",
+			"field": "url"
+		}
+	}
+}

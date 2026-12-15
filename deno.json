@@ -1,0 +1,50 @@
+{
+	"imports": {
+		"@gety-ai/connector-sdk": "./vendor/gety-deno/sdk/src/mod.ts",
+		"esbuild": "npm:esbuild@^0.24.2"
+	},
+	"nodeModulesDir": "none",
+	"tasks": {
+		"build": "deno run -A scripts/build.ts",
+		"dev": "deno run -A scripts/build.ts --watch",
+		"check": "deno task generate && deno check src/index.ts src/agy_log.ts scripts/build.ts scripts/setup.ts scripts/generate-manifest-config.ts scripts/sync-package.ts dev/runner.ts dev/sandbox.ts vendor/gety-deno/host/runner.ts src/gen/manifest.d.ts",
+		"generate": "deno run -A scripts/generate-manifest-config.ts",
+		"setup": "deno run -A scripts/setup.ts",
+		"sync": "deno run -R -W scripts/sync-package.ts",
+		"sync:check": "deno run -R scripts/sync-package.ts --check",
+		"test": "deno test --allow-env=TMPDIR,TMP,TEMP --allow-read --allow-write src",
+		"runner": "deno task build && deno run -A --env-file=.env dev/runner.ts",
+		"fix": "deno task fmt && deno task lint:fix",
+		"fmt": "deno fmt",
+		"fmt:check": "deno fmt --check",
+		"lint": "deno lint",
+		"lint:fix": "deno lint --fix",
+		"verify": "deno task sync && deno task fix && deno task check && deno task test && deno task build"
+	},
+	"fmt": {
+		"useTabs": true,
+		"indentWidth": 2,
+		"singleQuote": true,
+		"lineWidth": 80,
+		"exclude": [
+			"dist/",
+			"release/",
+			"vendor/gety-deno/"
+		]
+	},
+	"lint": {
+		"include": [
+			"src/",
+			"scripts/",
+			"dev/"
+		],
+		"exclude": [
+			"dist/"
+		],
+		"rules": {
+			"tags": [
+				"recommended"
+			]
+		}
+	}
+}
